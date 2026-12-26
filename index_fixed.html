@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procédés d'écriture — Flashcards &amp; QCM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"SF Pro Text"',
+              '"SF Pro Display"',
+              'Inter',
+              'system-ui',
+              'sans-serif',
+            ],
+          },
+          boxShadow: {
+            apple: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05)',
+            'apple-lg': '0 2px 6px rgba(0, 0, 0, 0.04), 0 20px 44px rgba(0, 0, 0, 0.08)',
+            'apple-sm': '0 1px 2px rgba(0, 0, 0, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-delicate: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F7F7F7;
+      --border-hairline: #E5E5E5;
+      --border-strong: #111111;
+      --text-primary: #111111;
+      --text-secondary: #6B6B6B;
+    }
+
+    html.dark {
+      --bg-canvas: #000000;
+      --bg-surface: #0A0A0A;
+      --bg-subtle: #141414;
+      --border-hairline: #262626;
+      --border-strong: #F5F5F5;
+      --text-primary: #F5F5F5;
+      --text-secondary: #8E8E8E;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      transition: background-color 0.4s var(--ease-delicate), color 0.3s var(--ease-delicate);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Apple Liquid Glass elevation over plain white/black canvas */
+    .liquid-ambient {
+      display: none;
+    }
+
+    .liquid-glass {
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 6px 18px rgba(0, 0, 0, 0.06),
+        0 1px 2px rgba(0, 0, 0, 0.04);
+      transition:
+        transform 0.28s var(--ease-delicate),
+        background-color 0.25s var(--ease-delicate),
+        border-color 0.25s var(--ease-delicate),
+        box-shadow 0.28s var(--ease-delicate),
+        color 0.25s var(--ease-delicate);
+    }
+    html.dark .liquid-glass {
+      background-color: rgba(24, 24, 27, 0.72);
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .liquid-glass:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-color: rgba(17, 17, 17, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 10px 24px rgba(0, 0, 0, 0.09),
+        0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    html.dark .liquid-glass:hover:not(:disabled) {
+      background-color: rgba(39, 39, 42, 0.84);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .liquid-glass-accent {
+      background-color: var(--text-primary);
+      border: 1px solid var(--text-primary);
+      color: var(--bg-canvas);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.14);
+      transition:
+        transform 0.28s var(--ease-delicate),
+        box-shadow 0.28s var(--ease-delicate),
+        opacity 0.25s var(--ease-delicate);
+    }
+    html.dark .liquid-glass-accent {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 26px rgba(255, 255, 255, 0.12);
+    }
+    .liquid-glass-accent:hover:not(:disabled) {
+      opacity: 0.92;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 12px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    .navy-shuffle-btn {
+      background-color: #2B4C7E;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 8px 20px rgba(43, 76, 126, 0.28);
+      transition:
+        transform 0.28s var(--ease-delicate),
+        background-color 0.25s var(--ease-delicate),
+        border-color 0.25s var(--ease-delicate),
+        box-shadow 0.28s var(--ease-delicate),
+        opacity 0.25s var(--ease-delicate);
+    }
+    .navy-shuffle-btn:hover:not(:disabled) {
+      background-color: #355C96;
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 12px 24px rgba(43, 76, 126, 0.36);
+    }
+
+    .glass-panel {
+      background-color: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 14px 36px rgba(0, 0, 0, 0.07),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+      transition:
+        background-color 0.35s var(--ease-delicate),
+        border-color 0.35s var(--ease-delicate),
+        box-shadow 0.35s var(--ease-delicate);
+    }
+    html.dark .glass-panel {
+      background-color: rgba(18, 18, 20, 0.72);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 18px 44px rgba(0, 0, 0, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Delicate 3D card flip */
+    .perspective-1400 {
+      perspective: 1400px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .card-spring {
+      transition: transform 0.6s var(--ease-delicate);
+    }
+
+    /* Delicate press & selection scale */
+    .tactile-btn {
+      transition:
+        transform 0.28s var(--ease-delicate),
+        background-color 0.25s var(--ease-delicate),
+        border-color 0.25s var(--ease-delicate),
+        color 0.25s var(--ease-delicate),
+        opacity 0.25s var(--ease-delicate);
+    }
+    .tactile-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .option-picked {
+      transform: scale(1.03);
+      border-color: var(--border-strong) !important;
+      z-index: 2;
+    }
+    .qcm-choice-correct {
+      background-color: rgba(52, 168, 107, 0.16) !important;
+      border-color: #34A86B !important;
+      color: var(--text-primary) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 24px rgba(52, 168, 107, 0.22) !important;
+    }
+    .qcm-choice-wrong {
+      background-color: rgba(214, 90, 90, 0.16) !important;
+      border-color: #D65A5A !important;
+      color: var(--text-primary) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 10px 24px rgba(214, 90, 90, 0.22) !important;
+    }
+    .qcm-choice-idle:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    /* Segmented control sliding thumb */
+    .seg-thumb {
+      transition: transform 0.35s var(--ease-delicate);
+    }
+
+    /* Subtle fade/slide for transitions */
+    @keyframes appleEnter {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .apple-enter {
+      animation: appleEnter 0.32s var(--ease-delicate) both;
+    }
+
+    /* Live interactive canvas on the start menu */
+    #startBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+      transition: opacity 0.65s var(--ease-delicate);
+    }
+
+    /* Smooth start-to-app transition */
+    #startMenuScreen {
+      transition:
+        opacity 0.55s var(--ease-delicate),
+        transform 0.65s var(--ease-delicate),
+        filter 0.55s var(--ease-delicate);
+    }
+    #startMenuScreen.is-leaving {
+      opacity: 0;
+      transform: scale(0.965) translateY(-10px);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    #mainAppShell {
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      transition:
+        opacity 0.65s var(--ease-delicate) 0.14s,
+        transform 0.7s var(--ease-delicate) 0.14s;
+    }
+    #mainAppShell.is-entering {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <canvas id="startBgCanvas" aria-hidden="true"></canvas>
+  <div class="liquid-ambient" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6 sm:px-6 sm:py-9">
+    <!-- Start Menu Screen (shown before entering the app) -->
+    <section id="startMenuScreen" class="my-auto flex w-full items-center justify-center py-6">
+      <div class="glass-panel apple-enter w-full max-w-xl rounded-[28px] p-7 text-center sm:p-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-secondary)]">
+          Menu
+        </p>
+        <h1 class="mt-2 text-[30px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[36px]">
+          Procédés d'écriture
+        </h1>
+        <p class="mx-auto mt-4 max-w-md text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
+          Application interactive de révision en français pour mémoriser les procédés d'écriture à l'aide de flashcards retournables, de filtres de difficulté, du mélange de positions et d'un mode QCM à reformulations variables.
+        </p>
+        <div class="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-[13px] text-[var(--text-primary)]">
+          Créé par <span class="font-semibold">Haroun Abdrabbou</span> · <span class="text-[var(--text-secondary)]">GSRD</span>
+        </div>
+        <button
+          id="startAppBtn"
+          type="button"
+          class="liquid-glass-accent tactile-btn mt-7 h-12 w-full rounded-2xl px-6 text-[15px] font-medium"
+        >
+          Commencer
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Study App (hidden until Start Menu is dismissed) -->
+    <div id="mainAppShell" class="hidden flex-1 flex-col">
+    <!-- Top Bar: Title + Theme/Sound Toggles + Segmented Control -->
+    <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-[28px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[32px]">
+          Procédés d'écriture
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <!-- Dark Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="liquid-glass tactile-btn flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)]"
+          aria-pressed="false"
+          aria-label="Basculer le mode sombre"
+          title="Mode sombre"
+        >
+          <svg id="sunIcon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Sound Mute Toggle -->
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="liquid-glass tactile-btn flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)]"
+          aria-pressed="false"
+          aria-label="Couper ou activer le son des clics"
+          title="Son activé"
+        >
+          <svg id="soundOnIcon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden h-4 w-4 text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Apple Segmented Control -->
+        <div
+          class="glass-panel relative grid h-10 w-[212px] grid-cols-2 rounded-full p-1"
+          role="tablist"
+          aria-label="Mode d'étude"
+        >
+          <div
+            id="segThumb"
+            class="seg-thumb liquid-glass pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full"
+          ></div>
+          <button
+            id="modeFlashcardsBtn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-primary)] transition-colors"
+          >
+            Flashcards
+          </button>
+          <button
+            id="modeQcmBtn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-secondary)] transition-colors"
+          >
+            QCM
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grouped Controls Card -->
+    <section class="glass-panel mb-4 rounded-2xl p-3">
+      <div class="flex flex-col items-center gap-3">
+        <!-- Difficulty Filter Pills (Proportional equal-width 4-column row) -->
+        <div class="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-4" id="difficultyFilters" aria-label="Filtrer par difficulté">
+          <button
+            data-filter="ALL"
+            type="button"
+            class="filter-btn liquid-glass tactile-btn flex h-9 w-full items-center justify-center gap-1 rounded-full px-3 text-[12px] font-medium text-[var(--text-primary)]"
+          >
+            Tout <span class="text-[var(--text-secondary)]" id="countAll">33</span>
+          </button>
+          <button
+            data-filter="Facile"
+            type="button"
+            class="filter-btn liquid-glass tactile-btn flex h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[var(--text-primary)]"
+          >
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#34A86B]"></span>
+            Facile <span class="text-[var(--text-secondary)]" id="countFacile">15</span>
+          </button>
+          <button
+            data-filter="Moyen"
+            type="button"
+            class="filter-btn liquid-glass tactile-btn flex h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[var(--text-primary)]"
+          >
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#D98A1C]"></span>
+            Moyen <span class="text-[var(--text-secondary)]" id="countMoyen">10</span>
+          </button>
+          <button
+            data-filter="Difficile"
+            type="button"
+            class="filter-btn liquid-glass tactile-btn flex h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[var(--text-primary)]"
+          >
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[#D65A5A]"></span>
+            Difficile <span class="text-[var(--text-secondary)]" id="countDifficile">8</span>
+          </button>
+        </div>
+
+        <!-- Shuffle Action Box Under Filters -->
+        <div class="w-full">
+          <button
+            id="shuffleBtn"
+            type="button"
+            class="navy-shuffle-btn tactile-btn flex h-9 w-full items-center justify-center gap-1.5 rounded-xl px-4 text-[12.5px] font-medium"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Mélanger positions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Strip: Progress, Order, Variant Cycle, Score Toggle -->
+    <!-- Status Strip: Progress, Variant Cycle, Score Toggle -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-[var(--text-secondary)]">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="flashcardProgressLabel" class="font-medium text-[var(--text-primary)]">Carte 1 / 33</span>
+        <span id="qcmProgressLabel" class="hidden font-medium text-[var(--text-primary)]">Question 1 / 33</span>
+      </div>
+
+      <div id="qcmStatusGroup" class="hidden items-center gap-2">
+        <span id="qcmLiveScore" class="font-medium text-[var(--text-primary)]">
+          Score <strong id="qcmScore">0</strong>/<span id="qcmAnswered">0</span>
+          <span class="ml-1 text-[var(--text-secondary)]">· Série <strong id="qcmStreak">0</strong></span>
+        </span>
+        <button
+          id="toggleScoreBtn"
+          type="button"
+          class="liquid-glass tactile-btn rounded-full px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          aria-pressed="true"
+        >
+          Masquer le score
+        </button>
+      </div>
+    </div>
+
+    <!-- Hairline Progress Bar -->
+    <div class="mb-6 h-[2px] w-full overflow-hidden rounded-full bg-[var(--border-hairline)]">
+      <div
+        id="flashcardProgressBar"
+        class="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-500"
+        style="width: 3.03%; transition-timing-function: var(--ease-delicate);"
+      ></div>
+      <div
+        id="qcmProgressBar"
+        class="hidden h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-500"
+        style="width: 3.03%; transition-timing-function: var(--ease-delicate);"
+      ></div>
+    </div>
+
+    <!-- FLASHCARDS MODE -->
+    <main id="flashcardsView" class="flex-1">
+      <div class="perspective-1400 w-full">
+        <div
+          id="flashcard"
+          class="transform-style-3d card-spring relative min-h-[330px] w-full cursor-pointer sm:min-h-[360px]"
+          role="button"
+          tabindex="0"
+          aria-label="Retourner la carte"
+        >
+          <!-- Front -->
+          <div class="glass-panel backface-hidden absolute inset-0 flex flex-col justify-between rounded-[24px] p-6 sm:p-9">
+            <div class="flex items-center justify-between gap-3">
+              <span
+                id="frontDiffBadge"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-hairline)]"
+                title="Facile"
+                aria-label="Difficulté : Facile"
+              >
+                <span class="h-2.5 w-2.5 rounded-full bg-[#34A86B]"></span>
+              </span>
+              <span id="frontPosMeta" class="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-hairline)] font-mono text-[12px] font-medium text-[var(--text-primary)]">1</span>
+            </div>
+
+            <div class="my-auto py-6 text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">Procédé</p>
+              <h2 id="cardTerm" class="mt-2 text-[26px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[36px]">
+                Comparaison
+              </h2>
+
+              <div
+                id="hintBox"
+                class="apple-enter mx-auto mt-6 hidden max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-[14px] text-[var(--text-primary)]"
+              >
+                <span class="font-medium">Indice :</span> <span id="cardHintText"></span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 text-[12px] text-[var(--text-secondary)]">
+              <span>Espace ou clic pour retourner</span>
+              <span>Recto</span>
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="glass-panel backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-[24px] p-6 sm:p-9">
+            <div class="flex items-center justify-between gap-3">
+              <span
+                id="backDiffBadge"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-hairline)]"
+                title="Facile"
+                aria-label="Difficulté : Facile"
+              >
+                <span class="h-2.5 w-2.5 rounded-full bg-[#34A86B]"></span>
+              </span>
+              <span id="backTermMini" class="text-[12px] font-medium text-[var(--text-secondary)]">Comparaison</span>
+            </div>
+
+            <div class="my-auto py-6 text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">Définition</p>
+              <p id="cardDefinition" class="mx-auto mt-3 max-w-xl text-[19px] font-normal leading-relaxed text-[var(--text-primary)] sm:text-[23px]">
+                Comparer deux choses avec un mot-outil comme « comme », « tel » ou « on dirait ».
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 text-[12px] text-[var(--text-secondary)]">
+              <span>Clic pour revenir au recto</span>
+              <span>Verso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uniform Liquid Glass Flashcard Action Row -->
+      <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <button
+          id="prevBtn"
+          type="button"
+          class="liquid-glass tactile-btn flex h-11 items-center justify-center gap-1.5 rounded-2xl px-4 text-[14px] font-medium text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span>←</span> Précédent
+        </button>
+        <button
+          id="toggleHintBtn"
+          type="button"
+          class="liquid-glass tactile-btn flex h-11 items-center justify-center gap-1.5 rounded-2xl px-4 text-[14px] font-medium text-[var(--text-primary)]"
+        >
+          Indice
+        </button>
+        <button
+          id="flipBtn"
+          type="button"
+          class="liquid-glass-accent tactile-btn flex h-11 items-center justify-center gap-1.5 rounded-2xl px-4 text-[14px] font-medium"
+        >
+          Retourner
+        </button>
+        <button
+          id="nextBtn"
+          type="button"
+          class="liquid-glass tactile-btn flex h-11 items-center justify-center gap-1.5 rounded-2xl px-4 text-[14px] font-medium text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Suivant <span>→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- QCM MODE -->
+    <main id="qcmView" class="hidden flex-1">
+      <!-- Question Card -->
+      <div id="qcmQuestionCard" class="glass-panel apple-enter rounded-[24px] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span
+            id="qcmDiffBadge"
+            class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-hairline)]"
+            title="Facile"
+            aria-label="Difficulté : Facile"
+          >
+            <span class="h-2.5 w-2.5 rounded-full bg-[#34A86B]"></span>
+          </span>
+          <span id="qcmSpecialTag" class="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+            Rattrapage erreurs
+          </span>
+        </div>
+
+        <p class="mt-5 text-[12px] font-medium text-[var(--text-secondary)]">Choisis la reformulation qui correspond au procédé</p>
+        <h2 id="qcmTerm" class="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[30px]">
+          Comparaison
+        </h2>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2.5">
+          <button
+            id="qcmHintBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-8 rounded-full px-3 text-[12px] font-medium text-[var(--text-primary)]"
+          >
+            Indice
+          </button>
+          <span id="qcmHintText" class="hidden text-[13px] text-[var(--text-secondary)]"></span>
+        </div>
+
+        <!-- Balanced 2x2 Grid with Uniform Liquid Glass Button Dimensions -->
+        <div id="qcmChoices" class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Choix de réponse"></div>
+
+        <!-- Inline Feedback -->
+        <div id="qcmFeedback" class="apple-enter mt-5 hidden rounded-2xl border px-4 py-3.5 text-[14px]" aria-live="polite"></div>
+
+        <!-- Uniform Liquid Glass QCM Navigation Row -->
+        <div class="mt-6 grid grid-cols-2 gap-2.5 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-4">
+          <button
+            id="qcmResetScoreBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-11 rounded-2xl px-3 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            Réinitialiser
+          </button>
+          <button
+            id="qcmPrevBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-11 rounded-2xl px-3 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40"
+          >
+            ← Précédent
+          </button>
+          <button
+            id="qcmSkipBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-11 rounded-2xl px-3 text-[13px] font-medium text-[var(--text-primary)]"
+          >
+            Passer
+          </button>
+          <button
+            id="qcmNextBtn"
+            type="button"
+            class="liquid-glass-accent tactile-btn h-11 rounded-2xl px-3 text-[13px] font-medium"
+          >
+            Suivant →
+          </button>
+        </div>
+      </div>
+
+      <!-- Win / Completion Summary Card -->
+      <div id="qcmSummaryCard" class="glass-panel apple-enter hidden rounded-[24px] p-7 text-center sm:p-10">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-primary)]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          Série terminée
+        </h2>
+        <p id="summarySubtitle" class="mt-1 text-[14px] text-[var(--text-secondary)]">
+          Au prochain redémarrage, les définitions basculeront vers un nouvel angle.
+        </p>
+
+        <!-- Toggleable Score Breakdown -->
+        <div id="summaryScoreSection" class="mx-auto mt-6 grid max-w-md grid-cols-3 gap-3">
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-[11px] font-medium text-[var(--text-secondary)]">Score</div>
+            <div id="summaryScoreValue" class="mt-1 text-[20px] font-semibold text-[var(--text-primary)]">0/0</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-[11px] font-medium text-[var(--text-secondary)]">Précision</div>
+            <div id="summaryAccuracyValue" class="mt-1 text-[20px] font-semibold text-[var(--text-primary)]">0%</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-[11px] font-medium text-[var(--text-secondary)]">Meilleure série</div>
+            <div id="summaryBestStreak" class="mt-1 text-[20px] font-semibold text-[var(--text-primary)]">0</div>
+          </div>
+        </div>
+
+        <div id="summaryScoreHiddenNote" class="glass-panel mx-auto mt-6 hidden max-w-md rounded-2xl px-4 py-3 text-[13px] text-[var(--text-secondary)]">
+          Mode sans score activé. Active l'affichage du score pour voir tes résultats.
+        </div>
+
+        <!-- Missed Questions List -->
+        <div id="summaryMissedList" class="mx-auto mt-6 hidden max-w-lg space-y-2.5 text-left"></div>
+
+        <!-- Revealed / Aside Questions List (neutral white items, not counted as right or wrong) -->
+        <div id="summaryRevealedList" class="mx-auto mt-5 hidden max-w-lg space-y-2.5 text-left"></div>
+
+        <div class="mx-auto mt-7 grid max-w-md grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <button
+            id="summaryToggleScoreBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-11 rounded-2xl px-4 text-[13px] font-medium text-[var(--text-primary)]"
+          >
+            Masquer le score
+          </button>
+          <button
+            id="retryMissedBtn"
+            type="button"
+            class="liquid-glass tactile-btn h-11 rounded-2xl px-4 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40"
+          >
+            Revoir erreurs
+          </button>
+          <button
+            id="replayQcmBtn"
+            type="button"
+            class="liquid-glass-accent tactile-btn h-11 rounded-2xl px-4 text-[13px] font-medium"
+          >
+            Rejouer (nouveau texte)
+          </button>
+        </div>
+        <button
+          id="returnNormalQcmBtn"
+          type="button"
+          class="liquid-glass tactile-btn mx-auto mt-3 hidden h-10 w-full max-w-md rounded-2xl px-4 text-[13px] font-medium text-[var(--text-primary)]"
+        >
+          Retour au QCM normal
+        </button>
+      </div>
+    </main>
+
+    <footer class="mt-8 text-center text-[12px] text-[var(--text-secondary)]">
+      Raccourcis : <span class="text-[var(--text-primary)]">← / →</span> naviguer · <span class="text-[var(--text-primary)]">Espace</span> retourner · <span class="text-[var(--text-primary)]">H</span> indice · <span class="text-[var(--text-primary)]">1–4</span> QCM
+    </footer>
+    </div>
+  </div>
+
+  <script>
+    const BASE_CARDS = [
+      { id: 1, term: "Comparaison", difficulty: "Facile", definition: "Comparer deux choses avec un mot-outil comme « comme », « tel » ou « on dirait ».", hint: "Il y a un mot qui fait le lien." },
+      { id: 2, term: "Métaphore", difficulty: "Facile", definition: "Comparer deux choses sans mot-outil (on dit directement que A est B).", hint: "Comparaison sans « comme »." },
+      { id: 3, term: "Métaphore filée", difficulty: "Moyen", definition: "Garder la même image tout au long d'une phrase ou d'un texte avec plusieurs mots liés.", hint: "L'image continue sur plusieurs mots." },
+      { id: 4, term: "Personnification", difficulty: "Facile", definition: "Donner des réactions ou des sentiments humains à un objet, un animal ou la nature.", hint: "Le vent soupire ou la maison pleure." },
+      { id: 5, term: "Allégorie", difficulty: "Moyen", definition: "Représenter une idée abstraite (la mort, la justice) par une image ou un personnage.", hint: "Souvent une majuscule au début." },
+      { id: 6, term: "Métonymie", difficulty: "Moyen", definition: "Remplacer un mot par un autre qui lui est lié (ex. : « boire un verre » pour le contenu).", hint: "Un lien logique de proximité." },
+      { id: 7, term: "Synecdoque", difficulty: "Difficile", definition: "Désigner un ensemble par une partie (ou l'inverse), comme « les voiles » pour un bateau.", hint: "Cas particulier de métonymie : partie / tout." },
+      { id: 8, term: "Hyperbole", difficulty: "Facile", definition: "Exagérer fort pour marquer les esprits (ex. : « je meurs de faim »).", hint: "C'est volontairement énorme." },
+      { id: 9, term: "Litote", difficulty: "Moyen", definition: "Dire moins pour faire comprendre beaucoup plus (ex. : « ce n'est pas mal » = c'est super).", hint: "Souvent une négation qui renforce." },
+      { id: 10, term: "Euphémisme", difficulty: "Facile", definition: "Adoucir une réalité dure ou taboue (ex. : « il nous a quittés » pour dire qu'il est mort).", hint: "Pour ne pas choquer." },
+      { id: 11, term: "Antithèse", difficulty: "Facile", definition: "Opposer deux idées contraires dans la même phrase ou le même passage.", hint: "Contraste clair entre deux opposés." },
+      { id: 12, term: "Oxymore", difficulty: "Moyen", definition: "Coller deux mots qui se contredisent juste à côté (ex. : « un silence assourdissant »).", hint: "Choc direct dans un petit groupe de mots." },
+      { id: 13, term: "Paradoxe", difficulty: "Moyen", definition: "Une idée qui semble absurde au début mais qui contient une part de vérité.", hint: "Va contre l'évidence." },
+      { id: 14, term: "Antiphrase", difficulty: "Facile", definition: "Dire le contraire de ce qu'on pense, souvent sur un ton ironique.", hint: "« Bravo, super idée ! » quand tout rate." },
+      { id: 15, term: "Anaphore", difficulty: "Facile", definition: "Répéter le même mot ou groupe de mots au début de plusieurs phrases ou vers.", hint: "Répétition au départ." },
+      { id: 16, term: "Énumération / Accumulation", difficulty: "Facile", definition: "Aligner plusieurs mots de même nature pour donner du rythme ou insister.", hint: "Effet de liste." },
+      { id: 17, term: "Gradation", difficulty: "Facile", definition: "Une liste ordonnée qui monte ou qui descend en intensité.", hint: "Effet escalier." },
+      { id: 18, term: "Parallélisme de construction", difficulty: "Moyen", definition: "Répéter la même structure de phrase deux fois de suite pour créer un écho.", hint: "Même grammaire en miroir." },
+      { id: 19, term: "Chiasme", difficulty: "Moyen", definition: "Croiser quatre éléments selon l'ordre A–B–B'–A' (ex. : « manger pour vivre, vivre pour manger »).", hint: "Forme en X." },
+      { id: 20, term: "Asyndète", difficulty: "Difficile", definition: "Enchaîner des mots ou des phrases sans « et », « mais » ou autre lien.", hint: "Rythme sec et coupé." },
+      { id: 21, term: "Polysyndète", difficulty: "Difficile", definition: "Multiplier les mots de liaison (comme « et ») pour ralentir ou insister.", hint: "Le contraire de l'asyndète." },
+      { id: 22, term: "Prétérition", difficulty: "Difficile", definition: "Dire qu'on ne va pas parler d'un sujet… tout en en parlant quand même.", hint: "« Inutile de rappeler que… »" },
+      { id: 23, term: "Épiphore", difficulty: "Difficile", definition: "Répéter le même mot à la fin de plusieurs phrases ou vers.", hint: "Comme l'anaphore, mais à la fin." },
+      { id: 24, term: "Question rhétorique (oratoire)", difficulty: "Facile", definition: "Une question dont la réponse est évidente, posée pour convaincre.", hint: "N'attend pas vraiment de réponse." },
+      { id: 25, term: "Apostrophe", difficulty: "Moyen", definition: "S'adresser directement à quelqu'un, à un absent ou à une idée dans le texte.", hint: "Souvent avec un « ô » ou un « ! »." },
+      { id: 26, term: "Prosopopée", difficulty: "Difficile", definition: "Faire parler un mort, un absent, un objet ou une idée comme s'il avait une voix.", hint: "Donner la parole à l'impossible." },
+      { id: 27, term: "Anacoluthe", difficulty: "Difficile", definition: "Casser la construction d'une phrase en cours de route, souvent pour imiter l'oral.", hint: "La phrase change de cap." },
+      { id: 28, term: "Pléonasme", difficulty: "Facile", definition: "Répéter deux fois la même idée (ex. : « monter en haut »), parfois pour insister.", hint: "Double emploi de sens." },
+      { id: 29, term: "Périphrase", difficulty: "Facile", definition: "Remplacer un mot par une expression plus longue (ex. : « la Ville Lumière » = Paris).", hint: "Faire un détour pour nommer." },
+      { id: 30, term: "Champ lexical", difficulty: "Moyen", definition: "Ensemble de mots liés au même thème dans un texte (noms, verbes, adjectifs).", hint: "Couleur thématique du passage." },
+      { id: 31, term: "Zeugma (attelage)", difficulty: "Difficile", definition: "Relier au même verbe un mot concret et un mot abstrait (ex. : « vêtu de probité et de lin »).", hint: "Deux mondes accrochés au même verbe." },
+      { id: 32, term: "Ellipse", difficulty: "Facile", definition: "Sous-entendre ou supprimer des mots inutiles pour aller plus vite.", hint: "Phrase allégée, rythme vif." },
+      { id: 33, term: "Litote douce / Euphémisme", difficulty: "Facile", definition: "Exprimer une idée avec retenue pour éviter une formulation trop brute.", hint: "Nuance mesurée." }
+    ];
+
+    // 5 heavily rewritten, distinct angles per card so restarting QCM never repeats rote wording
+    const QCM_VARIANTS = {
+      1: [
+        { angle: "Mécanique", text: "Rapprocher deux réalités grâce à un pont explicite (« pareil à », « tel », « semblable à »)." },
+        { angle: "Exemple", text: "« Il était rapide comme l'éclair » : le rapprochement reste visible à l'œil nu." },
+        { angle: "Effet", text: "Créer un parallèle clair entre deux sujets tout en gardant la frontière entre eux." },
+        { angle: "Scénario", text: "Un auteur explique la colère d'un chef en disant qu'elle gronde « à la manière d'un volcan »." },
+        { angle: "Règle", text: "Associer deux éléments via un outil grammatical de ressemblance sans les fusionner." }
+      ],
+      2: [
+        { angle: "Mécanique", text: "Fusionner deux notions en une seule image directe, sans aucun mot-outil de liaison." },
+        { angle: "Exemple", text: "« Ce garçon est un lion » : l'identité est posée d'un bloc, sans passerelle." },
+        { angle: "Effet", text: "Condenser une image choc en remplaçant un sujet par ce qu'il évoque." },
+        { angle: "Scénario", text: "Un poète parle d'un « océan de chagrin » sans jamais dire que la tristesse ressemble à l'eau." },
+        { angle: "Règle", text: "Faire passer un transfert de sens immédiat, comme une comparaison raccourcie." }
+      ],
+      3: [
+        { angle: "Mécanique", text: "Dérouler le même univers imagé sur plusieurs mots, phrases ou strophes d'affilée." },
+        { angle: "Exemple", text: "Décrire une dispute avec « l'étincelle », « l'incendie », « les cendres » et « la fumée »." },
+        { angle: "Effet", text: "Tisser un fil rouge visuel qui donne de la profondeur à tout un passage." },
+        { angle: "Scénario", text: "Une vie est comparée à un voyage : départ, escales, tempête et port d'attache." },
+        { angle: "Règle", text: "Prolonger une image de base par un réseau de termes qui appartiennent au même décor." }
+      ],
+      4: [
+        { angle: "Mécanique", text: "Prêter des émotions, des gestes ou une conscience d'humain à ce qui ne l'est pas." },
+        { angle: "Exemple", text: "« La ruelle bâillait d'ennui » ou « les feuilles chuchotaient un secret »." },
+        { angle: "Effet", text: "Animer le décor pour refléter l'humeur du narrateur ou de la scène." },
+        { angle: "Scénario", text: "Un réveil « boude » sur la table de nuit après avoir sonné trop tôt." },
+        { angle: "Règle", text: "Faire agir un objet, un animal ou un élément naturel comme une personne." }
+      ],
+      5: [
+        { angle: "Mécanique", text: "Mettre en scène une notion abstraite sous forme de figure concrète ou de tableau." },
+        { angle: "Exemple", text: "La Justice avec sa balance et son bandeau, ou la Mort en faucheuse." },
+        { angle: "Effet", text: "Transformer un concept philosophique en image lisible d'un coup d'œil." },
+        { angle: "Scénario", text: "Un texte peint la Peur comme une silhouette encapuchonnée qui frappe à la porte." },
+        { angle: "Règle", text: "Traduire une valeur ou une idée générale en personnage symbolique." }
+      ],
+      6: [
+        { angle: "Mécanique", text: "Désigner un élément par un autre qui entretient avec lui un lien logique de voisinage." },
+        { angle: "Exemple", text: "« Lire du Zola » pour ses romans, ou « applaudir la scène » pour le public." },
+        { angle: "Effet", text: "Raccourcir l'expression par glissement (contenu/contenant, matière/objet, lieu/institution)." },
+        { angle: "Scénario", text: "Un journaliste écrit « l'Élysée a tranché » pour parler de la présidence." },
+        { angle: "Règle", text: "Substituer un terme à un autre avec lequel il forme un couple habituel." }
+      ],
+      7: [
+        { angle: "Mécanique", text: "Jouer sur l'inclusion : nommer un fragment pour évoquer le tout, ou le tout pour un fragment." },
+        { angle: "Exemple", text: "« Compter les têtes » dans une salle, ou « l'acier » pour désigner l'épée." },
+        { angle: "Effet", text: "Focaliser l'attention sur le détail le plus parlant d'un ensemble." },
+        { angle: "Scénario", text: "Un marin dit « apercevoir trois voiles à l'horizon » alors qu'il repère des navires." },
+        { angle: "Règle", text: "Échanger l'échelle (portion ↔ totalité) dans une même référence." }
+      ],
+      8: [
+        { angle: "Mécanique", text: "Gonfler volontairement la mesure d'un fait pour créer un impact immédiat." },
+        { angle: "Exemple", text: "« J'ai attendu pendant trois siècles » ou « un bruit à réveiller les morts »." },
+        { angle: "Effet", text: "Dramatiser, souligner l'excès ou faire sourire par la démesure." },
+        { angle: "Scénario", text: "Pour dire qu'un sac est lourd, un personnage affirme qu'il pèse une tonne." },
+        { angle: "Règle", text: "Pousser l'intensité au-delà du vraisemblable sans chercher à tromper." }
+      ],
+      9: [
+        { angle: "Mécanique", text: "Minimiser la formule pour laisser entendre le maximum d'adhésion ou de force." },
+        { angle: "Exemple", text: "« Ce film n'est pas désagréable » pour dire qu'il est remarquable." },
+        { angle: "Effet", text: "Créer une retenue élégante ou une pudeur qui renforce le message." },
+        { angle: "Scénario", text: "Après un sans-faute, un coach glisse : « Tu ne t'en es pas trop mal tiré. »" },
+        { angle: "Règle", text: "Sous-estimer en surface pour amplifier en profondeur." }
+      ],
+      10: [
+        { angle: "Mécanique", text: "Remplacer un mot cru par une tournure polie pour amortir le choc." },
+        { angle: "Exemple", text: "« Plan social » pour des licenciements, ou « un non-voyant » pour un aveugle." },
+        { angle: "Effet", text: "Protéger la sensibilité de l'auditoire ou masquer une réalité gênante." },
+        { angle: "Scénario", text: "Un médecin annonce qu'un proche « s'est éteint paisiblement »." },
+        { angle: "Règle", text: "Atténuer le vocabulaire face à la maladie, la guerre, la pauvreté ou la mort." }
+      ],
+      11: [
+        { angle: "Mécanique", text: "Mettre face à face deux notions opposées dans un même ensemble syntaxique." },
+        { angle: "Exemple", text: "« Certains bâtissent des murs, d'autres des ponts. »" },
+        { angle: "Effet", text: "Faire ressortir un conflit, un choix moral ou un contraste net." },
+        { angle: "Scénario", text: "Un discours oppose « la peur qui fige » à « l'audace qui libère »." },
+        { angle: "Règle", text: "Confronter deux pôles contraires sans les fondre en un seul mot." }
+      ],
+      12: [
+        { angle: "Mécanique", text: "Accoler deux termes incompatibles au cœur d'un même petit groupe de mots." },
+        { angle: "Exemple", text: "« Une lucidité aveugle », « un clair-obscur » ou « un mort-vivant »." },
+        { angle: "Effet", text: "Provoquer une friction poétique ou révéler une tension intérieure." },
+        { angle: "Scénario", text: "Un critique parle d'une « douce violence » dans la mise en scène." },
+        { angle: "Règle", text: "Marier deux contraires côte à côte dans une alliance paradoxale." }
+      ],
+      13: [
+        { angle: "Mécanique", text: "Énoncer une thèse qui bouscule la logique commune mais résiste à l'examen." },
+        { angle: "Exemple", text: "« C'est en perdant sa vie qu'on la gagne » ou « moins on en dit, plus on se fait entendre »." },
+        { angle: "Effet", text: "Dérouter le lecteur pour l'obliger à repenser ses certitudes." },
+        { angle: "Scénario", text: "Un essayiste soutient que l'oubli est indispensable pour garder mémoire." },
+        { angle: "Règle", text: "Affirmer l'inverse de l'opinion attendue avec une cohérence cachée." }
+      ],
+      14: [
+        { angle: "Mécanique", text: "Exprimer l'opposé exact de sa pensée en comptant sur le contexte pour se faire comprendre." },
+        { angle: "Exemple", text: "« Quelle ponctualité ! » lancé à quelqu'un qui arrive quarante minutes en retard." },
+        { angle: "Effet", text: "Moquer, piquer ou prendre de la distance avec sarcasme." },
+        { angle: "Scénario", text: "Sous une averse battante, on soupire : « Un vrai temps de carte postale. »" },
+        { angle: "Règle", text: "Détourner un compliment ou une formule positive vers la critique." }
+      ],
+      15: [
+        { angle: "Mécanique", text: "Revenir sur le même mot ou segment en tête de plusieurs unités successives." },
+        { angle: "Exemple", text: "« J'ai vu… J'ai vu… J'ai vu… » au début de trois phrases." },
+        { angle: "Effet", text: "Installer une scansion martelée, un serment ou une montée lyrique." },
+        { angle: "Scénario", text: "Un orateur répète « Nous devons » à l'ouverture de chaque paragraphe." },
+        { angle: "Règle", text: "Ancre répétitive placée systématiquement au démarrage." }
+      ],
+      16: [
+        { angle: "Mécanique", text: "Empiler des termes de même catégorie grammaticale pour densifier le propos." },
+        { angle: "Exemple", text: "« Cahiers, stylos, règles, gommes, dictionnaires s'entassaient. »" },
+        { angle: "Effet", text: "Donner une impression de foisonnement, de saturation ou de vitesse." },
+        { angle: "Scénario", text: "Un inventaire aligne dix épices sur le même étal." },
+        { angle: "Règle", text: "Suite de mots coordonnés ou juxtaposés sans hiérarchie stricte." }
+      ],
+      17: [
+        { angle: "Mécanique", text: "Organiser une série de termes selon une pente croissante ou décroissante." },
+        { angle: "Exemple", text: "« Un murmure, un cri, un rugissement » (ou l'inverse)." },
+        { angle: "Effet", text: "Créer un crescendo dramatique ou un essoufflement progressif." },
+        { angle: "Scénario", text: "Une phrase évoque successivement une égratignure, une plaie, puis le drame." },
+        { angle: "Règle", text: "Énumération calibrée par degrés d'intensité." }
+      ],
+      18: [
+        { angle: "Mécanique", text: "Dupliquer le même moule grammatical sur deux segments qui se répondent." },
+        { angle: "Exemple", text: "« Heureux qui communique, sage qui écoute. »" },
+        { angle: "Effet", text: "Apporter de la symétrie, de la clarté et un effet de balance." },
+        { angle: "Scénario", text: "Deux propositions suivent exactement le schéma « verbe + COD + complément de lieu »." },
+        { angle: "Règle", text: "Répétition de structure syntaxique (et non forcément des mots)." }
+      ],
+      19: [
+        { angle: "Mécanique", text: "Inverser l'ordre de deux couples d'éléments selon un croisement en miroir (AB / BA)." },
+        { angle: "Exemple", text: "« Il faut savoir finir un travail et commencer un rêve. » (croisement de sens/formes)." },
+        { angle: "Effet", text: "Verrouiller une formule mémorable par un effet de chiasme visuel et logique." },
+        { angle: "Scénario", text: "Une maxime oppose « les rêves des jeunes » aux « souvenirs des vieux » en croisant les termes." },
+        { angle: "Règle", text: "Disposition croisée en X qui relie les extrêmes et le centre." }
+      ],
+      20: [
+        { angle: "Mécanique", text: "Supprimer les conjonctions de coordination pour enchaîner à vif." },
+        { angle: "Exemple", text: "« Je suis venu, j'ai vu, j'ai vaincu. »" },
+        { angle: "Effet", text: "Accélérer le débit, traduire l'urgence ou l'essoufflement." },
+        { angle: "Scénario", text: "Un récit de course aligne des verbes séparés par de simples virgules." },
+        { angle: "Règle", text: "Juxtaposition sèche sans « et », « ni », « mais » ni « or »." }
+      ],
+      21: [
+        { angle: "Mécanique", text: "Accumuler les mots de liaison là où un seul suffirait." },
+        { angle: "Exemple", text: "« Et le vent, et la pluie, et la nuit, et le froid. »" },
+        { angle: "Effet", text: "Allonger le souffle, souligner le poids ou l'accumulation continue." },
+        { angle: "Scénario", text: "Un conte enchaîne chaque épisode par « et puis… et puis… »." },
+        { angle: "Règle", text: "Répétition visible de conjonctions pour ralentir ou marteler." }
+      ],
+      22: [
+        { angle: "Mécanique", text: "Annoncer qu'on écarte un point tout en le développant sous les yeux du lecteur." },
+        { angle: "Exemple", text: "« Je ne dirai rien de ses retards répétés ni de ses oublis… »" },
+        { angle: "Effet", text: "Glisser une attaque ou un argument sous couvert de discrétion." },
+        { angle: "Scénario", text: "Un avocat précise qu'il n'évoquera pas le passé trouble du témoin, puis en cite trois faits." },
+        { angle: "Règle", text: "Feindre de passer sous silence pour mieux faire entendre." }
+      ],
+      23: [
+        { angle: "Mécanique", text: "Faire revenir le même mot ou groupe à la chute de plusieurs phrases ou vers." },
+        { angle: "Exemple", text: "Terminer trois répliques consécutives par le mot « jamais »." },
+        { angle: "Effet", text: "Imprimer une conclusion obsédante à la fin de chaque mouvement." },
+        { angle: "Scénario", text: "Un refrain de plaidoirie clôt chaque paragraphe par « trop tard »." },
+        { angle: "Règle", text: "Écho final symétrique de l'anaphore." }
+      ],
+      24: [
+        { angle: "Mécanique", text: "Formuler une interrogation qui appelle une évidence plutôt qu'une information." },
+        { angle: "Exemple", text: "« Qui pourrait accepter une telle injustice ? »" },
+        { angle: "Effet", text: "Impliquer l'auditoire et transformer une opinion en verdict partagé." },
+        { angle: "Scénario", text: "Un éditorial demande : « Combien de temps allons-nous encore attendre ? »" },
+        { angle: "Règle", text: "Fausse question à valeur argumentative ou pathétique." }
+      ],
+      25: [
+        { angle: "Mécanique", text: "Interpeller directement un être, une absence ou une abstraction au milieu du texte." },
+        { angle: "Exemple", text: "« Ô Temps, suspends ton vol ! »" },
+        { angle: "Effet", text: "Briser la distance narrative pour créer une adresse brûlante." },
+        { angle: "Scénario", text: "Un personnage s'adresse à la mer comme à un confident." },
+        { angle: "Règle", text: "Adresse explicite à un destinataire non engagé dans le dialogue normal." }
+      ],
+      26: [
+        { angle: "Mécanique", text: "Mettre un discours entier dans la bouche d'un mort, d'un absent ou d'une chose." },
+        { angle: "Exemple", text: "La Patrie qui prend la parole pour reprocher aux citoyens leur indifférence." },
+        { angle: "Effet", text: "Donner une autorité solennelle ou bouleversante à l'impossible." },
+        { angle: "Scénario", text: "Une vieille maison raconte en « je » les familles qu'elle a abritées." },
+        { angle: "Règle", text: "Déléguer la parole à une entité incapable de parler dans le réel." }
+      ],
+      27: [
+        { angle: "Mécanique", text: "Interrompre la logique grammaticale d'une phrase pour repartir sur un autre accord." },
+        { angle: "Exemple", text: "« Plus on est de fous, le repas sera prêt à midi. » (rupture de syntaxe)." },
+        { angle: "Effet", text: "Rendre la parole spontanée, hésitante ou prise sur le vif." },
+        { angle: "Scénario", text: "Un témoin commence au pluriel puis bascule brusquement vers un sujet singulier." },
+        { angle: "Règle", text: "Décrochage de construction en cours de phrase." }
+      ],
+      28: [
+        { angle: "Mécanique", text: "Doubler une idée déjà contenue dans le mot voisin." },
+        { angle: "Exemple", text: "« Descendre en bas » ou « prévoir à l'avance »." },
+        { angle: "Effet", text: "Insister lourdement ou trahir une maladresse de style." },
+        { angle: "Scénario", text: "Un narrateur insiste : « Je l'ai vu de mes propres yeux. »" },
+        { angle: "Règle", text: "Redondance sémantique assumée." }
+      ],
+      29: [
+        { angle: "Mécanique", text: "Remplacer un terme unique par un groupe explicatif plus étendu." },
+        { angle: "Exemple", text: "« L'astre du jour » pour le soleil." },
+        { angle: "Effet", text: "Enrichir le style ou éviter une répétition directe." },
+        { angle: "Scénario", text: "Un commentaire désigne le cinéma comme « le septième art »." },
+        { angle: "Règle", text: "Périphrase descriptive à la place du mot propre." }
+      ],
+      30: [
+        { angle: "Mécanique", text: "Rassemblement de mots gravitant autour d'un même sujet dans un extrait." },
+        { angle: "Exemple", text: "« Mer, marée, vague, écume, rivage » dans un même paragraphe." },
+        { angle: "Effet", text: "Installer une atmosphère dominante sans la nommer." },
+        { angle: "Scénario", text: "Une scène de tribunal multiplie juge, témoin, preuve et verdict." },
+        { angle: "Règle", text: "Réseau thématique de natures grammaticales variées." }
+      ],
+      31: [
+        { angle: "Mécanique", text: "Accrocher au même verbe deux compléments de nature inconciliable." },
+        { angle: "Exemple", text: "« Il a perdu son billet et son calme. »" },
+        { angle: "Effet", text: "Créer un décalage comique ou ironique par télescopage." },
+        { angle: "Scénario", text: "Un personnage « quitte la pièce et ses illusions »." },
+        { angle: "Règle", text: "Concret + abstrait sous un même pivot verbal." }
+      ],
+      32: [
+        { angle: "Mécanique", text: "Omettre un élément grammatical récupérable par le contexte." },
+        { angle: "Exemple", text: "« Tel père, tel fils. » (verbe sous-entendu)." },
+        { angle: "Effet", text: "Reserrer la phrase et accélérer la lecture." },
+        { angle: "Scénario", text: "Un dialogue coupé garde l'essentiel sans verbes répétés." },
+        { angle: "Règle", text: "Suppression économique de mots." }
+      ],
+      33: [
+        { angle: "Mécanique", text: "Choisir une formulation douce ou retenue pour ménager l'effet." },
+        { angle: "Exemple", text: "« Ce n'est pas très joyeux » pour dire que la situation est sombre." },
+        { angle: "Effet", text: "Adoucir la portée d'une remarque délicate." },
+        { angle: "Scénario", text: "Un bilan parle d'« ajustements » plutôt que de pertes." },
+        { angle: "Règle", text: "Retenue expressive face au réel." }
+      ]
+    };
+
+    const DIFF_TOKENS = {
+      Facile: {
+        badge: "border-[var(--border-hairline)] bg-transparent text-[var(--text-primary)]",
+        dot: "bg-[#34A86B]",
+      },
+      Moyen: {
+        badge: "border-[var(--border-hairline)] bg-transparent text-[var(--text-primary)]",
+        dot: "bg-[#D98A1C]",
+      },
+      Difficile: {
+        badge: "border-[var(--border-hairline)] bg-transparent text-[var(--text-primary)]",
+        dot: "bg-[#D65A5A]",
+      },
+    };
+
+    // Subtle Web Audio API tactile feedback (no external files)
+    const audioEngine = (() => {
+      let ctx = null;
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      // Soft, warm plucked/marimba-like note with gentle low-pass filter
+      function playNote(freq, { duration = 0.24, gainPeak = 0.032, delay = 0, cutoff = 1850 } = {}) {
+        if (state.muted) return;
+        try {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime + delay;
+
+          const osc = c.createOscillator();
+          const overtone = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
+          const overtoneGain = c.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          // Subtle harmonic warmth (octave above, very quiet)
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(freq * 2, now);
+          overtoneGain.gain.setValueAtTime(0.12, now);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(cutoff, now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(320, cutoff * 0.42), now + duration);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainPeak, now + 0.014);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(filter);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration + 0.02);
+          overtone.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      return {
+        // Group 1: Filter / Mode / Utility controls — gentle wooden tap (D5)
+        click: () => playNote(587.33, { duration: 0.12, gainPeak: 0.022, cutoff: 1500 }),
+        // Group 1b: Difficulty filter pills — soft glassy fourth chime (A4 -> D5)
+        difficulty: () => {
+          playNote(440.0, { duration: 0.14, gainPeak: 0.02, delay: 0, cutoff: 1400 });
+          playNote(587.33, { duration: 0.18, gainPeak: 0.016, delay: 0.04, cutoff: 1750 });
+        },
+        // Group 2: Card flip / Shuffle / Phrase rotation — soft rising fifth pluck (C5 -> G5)
+        pop: () => {
+          playNote(523.25, { duration: 0.16, gainPeak: 0.022, cutoff: 1650 });
+          playNote(783.99, { duration: 0.2, gainPeak: 0.015, delay: 0.045, cutoff: 1900 });
+        },
+        // Group 3: Back navigation — distinct soft descending fourth (G4 -> D4)
+        back: () => {
+          playNote(392.0, { duration: 0.15, gainPeak: 0.022, delay: 0, cutoff: 1300 });
+          playNote(293.66, { duration: 0.19, gainPeak: 0.017, delay: 0.05, cutoff: 1050 });
+        },
+        // Group 4: Skip / Pass — airy suspended whole-step glide (F4 -> G4)
+        skip: () => {
+          playNote(349.23, { duration: 0.14, gainPeak: 0.018, delay: 0, cutoff: 1200 });
+          playNote(392.0, { duration: 0.18, gainPeak: 0.015, delay: 0.06, cutoff: 1400 });
+        },
+        // Group 5: Start menu transition — warm, bassy deep swell (C2 + G2 + C3)
+        startDeep: () => {
+          playNote(65.41, { duration: 0.72, gainPeak: 0.055, delay: 0, cutoff: 340 });
+          playNote(98.0, { duration: 0.65, gainPeak: 0.032, delay: 0.04, cutoff: 460 });
+          playNote(130.81, { duration: 0.55, gainPeak: 0.02, delay: 0.09, cutoff: 680 });
+        },
+        // Group 6: Reveal answer aside — neutral hollow fifth (E4 -> B4)
+        reveal: () => {
+          playNote(329.63, { duration: 0.22, gainPeak: 0.02, delay: 0, cutoff: 1250 });
+          playNote(493.88, { duration: 0.28, gainPeak: 0.016, delay: 0.08, cutoff: 1500 });
+        },
+        // Group 7: Correct QCM answer — warm major triad arpeggio (C5 - E5 - G5)
+        success: () => {
+          playNote(523.25, { duration: 0.28, gainPeak: 0.026, delay: 0, cutoff: 1850 });
+          playNote(659.25, { duration: 0.32, gainPeak: 0.024, delay: 0.075, cutoff: 2100 });
+          playNote(783.99, { duration: 0.42, gainPeak: 0.025, delay: 0.15, cutoff: 2300 });
+        },
+        // Group 8: Incorrect QCM answer — gentle descending sigh (E4 -> D4)
+        error: () => {
+          playNote(329.63, { duration: 0.22, gainPeak: 0.022, delay: 0, cutoff: 1100 });
+          playNote(293.66, { duration: 0.3, gainPeak: 0.02, delay: 0.09, cutoff: 950 });
+        },
+      };
+    })();
+
+    const state = {
+      orderIds: BASE_CARDS.map((c) => c.id),
+      isShuffled: false,
+      filter: "ALL",
+      mode: "flashcards",
+      index: 0,
+      isFlipped: false,
+      showHint: false,
+      muted: false,
+      darkMode: false,
+      qcmCycle: 1,
+      qcmVariantOffsets: Object.fromEntries(BASE_CARDS.map((c) => [c.id, 0])),
+      qcmIndex: 0,
+      qcmScore: 0,
+      qcmAnswered: 0,
+      qcmStreak: 0,
+      qcmBestStreak: 0,
+      showScore: true,
+      showSummary: false,
+      qcmAnswers: {},
+      qcmHintVisible: false,
+      // Standalone mini-session for retrying missed QCM cards
+      specialSession: null,
+    };
+
+    function applyTheme(isDark) {
+      state.darkMode = isDark;
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("sunIcon").classList.toggle("hidden", !isDark);
+      document.getElementById("moonIcon").classList.toggle("hidden", isDark);
+      document.getElementById("themeToggleBtn").setAttribute("aria-pressed", String(isDark));
+      try {
+        localStorage.setItem("procedes_dark_mode", isDark ? "1" : "0");
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("procedes_dark_mode");
+      } catch (_) {}
+      if (saved !== null) {
+        applyTheme(saved === "1");
+      } else {
+        applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      }
+    }
+
+    function getCardVariant(cardId) {
+      const variants = QCM_VARIANTS[cardId];
+      const offset = state.qcmVariantOffsets[cardId] || 0;
+      const idx = ((offset % variants.length) + variants.length) % variants.length;
+      return { index: idx, ...variants[idx] };
+    }
+
+    function advanceAllQcmVariants() {
+      state.qcmCycle += 1;
+      BASE_CARDS.forEach((c) => {
+        const variants = QCM_VARIANTS[c.id];
+        const current = state.qcmVariantOffsets[c.id] || 0;
+        const step = 1 + Math.floor(Math.random() * (variants.length - 1));
+        state.qcmVariantOffsets[c.id] = (current + step) % variants.length;
+      });
+    }
+
+    function fisherYates(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getActiveCards() {
+      const ordered = state.orderIds
+        .map((id) => BASE_CARDS.find((c) => c.id === id))
+        .filter(Boolean);
+      if (state.filter === "ALL") return ordered;
+      return ordered.filter((c) => c.difficulty === state.filter);
+    }
+
+    function applyBadge(badgeEl, textEl, difficulty) {
+      const tok = DIFF_TOKENS[difficulty] || DIFF_TOKENS.Facile;
+      badgeEl.className = "inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-transparent";
+      badgeEl.title = difficulty;
+      badgeEl.setAttribute("aria-label", `Difficulté : ${difficulty}`);
+      const dot = badgeEl.querySelector("span");
+      if (dot) dot.className = `h-2.5 w-2.5 rounded-full ${tok.dot}`;
+      if (textEl) textEl.textContent = "";
+    }
+
+    function updateCounts() {
+      const countFacile = BASE_CARDS.filter((c) => c.difficulty === "Facile").length;
+      const countMoyen = BASE_CARDS.filter((c) => c.difficulty === "Moyen").length;
+      const countDifficile = BASE_CARDS.filter((c) => c.difficulty === "Difficile").length;
+      document.getElementById("countAll").textContent = BASE_CARDS.length;
+      document.getElementById("countFacile").textContent = countFacile;
+      document.getElementById("countMoyen").textContent = countMoyen;
+      document.getElementById("countDifficile").textContent = countDifficile;
+    }
+
+    function updateFilterStyles() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.style.borderColor = isActive ? "var(--border-strong)" : "var(--border-hairline)";
+        btn.style.transform = isActive ? "scale(1.04)" : "scale(1)";
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function shufflePositions() {
+      audioEngine.pop();
+      const prev = state.orderIds.slice();
+      let next = fisherYates(prev);
+      if (next.every((id, i) => id === prev[i])) next = fisherYates(prev);
+
+      state.orderIds = next;
+      state.isShuffled = true;
+      state.index = 0;
+      state.qcmIndex = 0;
+      state.showSummary = false;
+      state.isFlipped = false;
+      state.showHint = false;
+      state.qcmHintVisible = false;
+
+      const pairs = [];
+      for (let i = 0; i < prev.length; i++) {
+        pairs.push(`${BASE_CARDS.find((c) => c.id === prev[i]).term}: ${i + 1}→${next.indexOf(prev[i]) + 1}`);
+      }
+
+      render();
+      return pairs;
+    }
+
+    // Cryptographically-backed random slot (1..4) with fallback so answer positions have no repeating loop
+    function randomSlotIndex(length) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / length) * length;
+        let val = 0;
+        do {
+          window.crypto.getRandomValues(buf);
+          val = buf[0];
+        } while (val >= limit);
+        return val % length;
+      }
+      return Math.floor(Math.random() * length);
+    }
+
+    function buildChoices(card) {
+      const targetVariant = getCardVariant(card.id);
+      const distractors = fisherYates(BASE_CARDS.filter((c) => c.id !== card.id)).slice(0, 3);
+      const slots = new Array(4).fill(null);
+
+      // Pick a random position between 1 and 4 (0..3) for the correct answer first
+      const correctSlot = randomSlotIndex(slots.length);
+      slots[correctSlot] = {
+        id: card.id,
+        angle: targetVariant.angle,
+        definition: targetVariant.text,
+        isCorrect: true,
+      };
+
+      // Place distractors into the remaining slots in random order
+      const remainingSlots = fisherYates(
+        [0, 1, 2, 3].filter((s) => s !== correctSlot)
+      );
+      distractors.forEach((d, i) => {
+        const slot = remainingSlots[i];
+        const v = getCardVariant(d.id);
+        slots[slot] = {
+          id: d.id,
+          angle: v.angle,
+          definition: v.text,
+          isCorrect: false,
+        };
+      });
+
+      return slots;
+    }
+
+    function renderSummary(sessionCards) {
+      const isSpecial = Boolean(state.specialSession);
+      const answersMap = isSpecial ? state.specialSession.answers : state.qcmAnswers;
+      const currentScore = isSpecial ? state.specialSession.score : state.qcmScore;
+      const currentBestStreak = isSpecial ? state.specialSession.bestStreak : state.qcmBestStreak;
+
+      document.getElementById("qcmQuestionCard").classList.add("hidden");
+      document.getElementById("qcmSummaryCard").classList.remove("hidden");
+
+      const totalCount = sessionCards.length;
+      const accuracy = totalCount ? Math.round((currentScore / totalCount) * 100) : 0;
+
+      document.getElementById("summarySubtitle").textContent = isSpecial
+        ? "Session de rattrapage terminée — ton score reflète uniquement cette série."
+        : "Au prochain redémarrage, les définitions basculeront vers un nouvel angle.";
+
+      document.getElementById("summaryScoreSection").classList.toggle("hidden", !state.showScore);
+      document.getElementById("summaryScoreHiddenNote").classList.toggle("hidden", state.showScore);
+      document.getElementById("summaryToggleScoreBtn").textContent = state.showScore ? "Masquer le score" : "Afficher le score";
+
+      document.getElementById("summaryScoreValue").textContent = `${currentScore}/${totalCount}`;
+      document.getElementById("summaryAccuracyValue").textContent = `${accuracy}%`;
+      document.getElementById("summaryBestStreak").textContent = currentBestStreak;
+
+      const missedCards = sessionCards.filter((c) => answersMap[c.id] && !answersMap[c.id].revealed && !answersMap[c.id].isCorrect);
+      document.getElementById("retryMissedBtn").classList.toggle("hidden", isSpecial);
+      document.getElementById("retryMissedBtn").disabled = missedCards.length === 0;
+      document.getElementById("retryMissedBtn").textContent = missedCards.length ? `Revoir erreurs (${missedCards.length})` : "Aucune erreur";
+      document.getElementById("returnNormalQcmBtn").classList.toggle("hidden", !isSpecial);
+
+      const missedList = document.getElementById("summaryMissedList");
+      missedList.innerHTML = "";
+      if (missedCards.length) {
+        missedList.classList.remove("hidden");
+        const heading = document.createElement("p");
+        heading.className = "text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]";
+        heading.textContent = `À revoir (${missedCards.length})`;
+        missedList.appendChild(heading);
+
+        missedCards.forEach((card) => {
+          const item = document.createElement("div");
+          item.className = "glass-panel rounded-2xl border border-[#D65A5A]/50 px-4 py-3";
+          const variant = getCardVariant(card.id);
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-semibold text-[var(--text-primary)]">${card.term}</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                <span class="h-2 w-2 rounded-full ${(DIFF_TOKENS[card.difficulty] || DIFF_TOKENS.Facile).dot}"></span>
+                ${card.difficulty}
+              </span>
+            </div>
+            <p class="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">${variant.text}</p>
+          `;
+          missedList.appendChild(item);
+        });
+      } else {
+        missedList.classList.add("hidden");
+      }
+
+      const revealedCards = sessionCards.filter((c) => answersMap[c.id] && answersMap[c.id].revealed);
+      const revealedList = document.getElementById("summaryRevealedList");
+      revealedList.innerHTML = "";
+      if (revealedCards.length) {
+        revealedList.classList.remove("hidden");
+        const heading = document.createElement("p");
+        heading.className = "text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]";
+        heading.textContent = `À part — Réponses révélées (${revealedCards.length}, hors note)`;
+        revealedList.appendChild(heading);
+
+        revealedCards.forEach((card) => {
+          const item = document.createElement("div");
+          item.className = "rounded-2xl border border-[var(--border-hairline)] bg-[#FFFFFF] px-4 py-3 text-[#111111] shadow-sm";
+          const variant = getCardVariant(card.id);
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#111111]">
+                <span class="h-2.5 w-2.5 rounded-full border border-[#111111]/40 bg-[#FFFFFF]"></span>
+                ${card.term}
+              </span>
+              <span class="text-[11px] text-[#6B6B6B]">Révélée</span>
+            </div>
+            <p class="mt-1 text-[12.5px] leading-snug text-[#4A4A4A]">${variant.text}</p>
+          `;
+          revealedList.appendChild(item);
+        });
+      } else {
+        revealedList.classList.add("hidden");
+      }
+    }
+
+    function renderFlashcards(cards) {
+      if (!cards.length) return;
+      if (state.index >= cards.length) state.index = 0;
+
+      const card = cards[state.index];
+      const difficultyDeck = state.orderIds
+        .map((id) => BASE_CARDS.find((c) => c.id === id))
+        .filter((c) => c && c.difficulty === card.difficulty);
+      const posNumber = difficultyDeck.findIndex((c) => c.id === card.id) + 1;
+
+      applyBadge(document.getElementById("frontDiffBadge"), null, card.difficulty);
+      applyBadge(document.getElementById("backDiffBadge"), null, card.difficulty);
+
+      document.getElementById("frontPosMeta").textContent = String(posNumber);
+      document.getElementById("cardTerm").textContent = card.term;
+      document.getElementById("backTermMini").textContent = card.term;
+      document.getElementById("cardDefinition").textContent = card.definition;
+
+      const hintBox = document.getElementById("hintBox");
+      const hintText = document.getElementById("cardHintText");
+      hintText.textContent = card.hint;
+      hintBox.classList.toggle("hidden", !state.showHint);
+
+      document.getElementById("flashcard").classList.toggle("rotate-y-180", state.isFlipped);
+
+      const canGoPrev = state.index > 0;
+      const prevBtn = document.getElementById("prevBtn");
+      prevBtn.disabled = !canGoPrev;
+      prevBtn.classList.toggle("liquid-glass-accent", canGoPrev);
+      prevBtn.classList.toggle("liquid-glass", !canGoPrev);
+      prevBtn.classList.toggle("text-[var(--text-primary)]", !canGoPrev);
+
+      document.getElementById("nextBtn").disabled = state.index >= cards.length - 1;
+
+      const pct = ((state.index + 1) / cards.length) * 100;
+      document.getElementById("flashcardProgressLabel").textContent = `Carte ${state.index + 1} / ${cards.length}`;
+      document.getElementById("flashcardProgressBar").style.width = `${pct}%`;
+    }
+
+    function isCardResolved(rec) {
+      return Boolean(rec && (rec.selectedId !== null || rec.revealed));
+    }
+
+    function findNextUnansweredIndex(sessionCards, answersMap, startIdx) {
+      for (let offset = 1; offset <= sessionCards.length; offset++) {
+        const candidate = (startIdx + offset) % sessionCards.length;
+        if (!isCardResolved(answersMap[sessionCards[candidate].id])) {
+          return candidate;
+        }
+      }
+      return -1;
+    }
+
+    function renderQcm(cards) {
+      if (!cards.length) return;
+
+      const isSpecial = Boolean(state.specialSession);
+      const sessionCards = isSpecial ? state.specialSession.cards : cards;
+      const answersMap = isSpecial ? state.specialSession.answers : state.qcmAnswers;
+      const currentScore = isSpecial ? state.specialSession.score : state.qcmScore;
+      const currentAnswered = isSpecial ? state.specialSession.answered : state.qcmAnswered;
+      const currentStreak = isSpecial ? state.specialSession.streak : state.qcmStreak;
+      const currentIndex = isSpecial ? state.specialSession.index : state.qcmIndex;
+
+      document.getElementById("qcmSpecialTag").classList.toggle("hidden", !isSpecial);
+
+      const scoreLabel = document.getElementById("qcmLiveScore");
+      scoreLabel.classList.toggle("hidden", !state.showScore);
+      document.getElementById("toggleScoreBtn").textContent = state.showScore ? "Masquer le score" : "Afficher le score";
+      document.getElementById("qcmScore").textContent = currentScore;
+      document.getElementById("qcmAnswered").textContent = currentAnswered;
+      document.getElementById("qcmStreak").textContent = currentStreak;
+
+      if (state.showSummary) {
+        renderSummary(sessionCards);
+        return;
+      }
+
+      document.getElementById("qcmSummaryCard").classList.add("hidden");
+      document.getElementById("qcmQuestionCard").classList.remove("hidden");
+
+      const safeIdx = currentIndex >= sessionCards.length ? 0 : currentIndex;
+      if (isSpecial) state.specialSession.index = safeIdx;
+      else state.qcmIndex = safeIdx;
+
+      const card = sessionCards[safeIdx];
+      const variant = getCardVariant(card.id);
+
+      applyBadge(document.getElementById("qcmDiffBadge"), null, card.difficulty);
+      document.getElementById("qcmTerm").textContent = card.term;
+
+      let rec = answersMap[card.id];
+      if (!rec) {
+        rec = { selectedId: null, isCorrect: null, revealed: false, choices: buildChoices(card) };
+        answersMap[card.id] = rec;
+      }
+
+      const hintBtn = document.getElementById("qcmHintBtn");
+      const hintEl = document.getElementById("qcmHintText");
+      hintEl.textContent = card.hint;
+      hintEl.classList.toggle("hidden", !state.qcmHintVisible);
+
+      const isResolved = isCardResolved(rec);
+      if (isResolved) {
+        hintBtn.textContent = "Indice";
+        hintBtn.disabled = true;
+      } else if (state.qcmHintVisible) {
+        hintBtn.textContent = "Révéler la réponse";
+        hintBtn.disabled = false;
+      } else {
+        hintBtn.textContent = "Indice";
+        hintBtn.disabled = false;
+      }
+
+      const container = document.getElementById("qcmChoices");
+      container.innerHTML = "";
+      const keys = ["1", "2", "3", "4"];
+
+      rec.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.choiceIdx = idx;
+
+        let cls =
+          "liquid-glass tactile-btn flex min-h-[112px] w-full items-start gap-3 rounded-2xl p-4 text-left text-[13.5px] leading-snug ";
+
+        if (rec.revealed) {
+          if (choice.isCorrect) {
+            cls += "border-[#FFFFFF] bg-[#FFFFFF] text-[#111111] shadow-sm";
+          } else {
+            cls += "opacity-45 text-[var(--text-secondary)]";
+          }
+        } else if (rec.selectedId !== null) {
+          if (choice.isCorrect) {
+            cls += choice.id === rec.selectedId ? "option-picked qcm-choice-correct" : "qcm-choice-correct";
+          } else if (choice.id === rec.selectedId) {
+            cls += "option-picked qcm-choice-wrong";
+          } else {
+            cls += "opacity-45 text-[var(--text-secondary)]";
+          }
+        } else {
+          cls += "qcm-choice-idle text-[var(--text-primary)]";
+        }
+
+        btn.className = cls;
+        btn.disabled = isResolved;
+        btn.innerHTML = `
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] font-mono text-[11px] font-medium text-[var(--text-primary)]">${keys[idx]}</span>
+          <span>${choice.definition}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          rec.selectedId = choice.id;
+          rec.isCorrect = choice.isCorrect;
+          if (isSpecial) {
+            state.specialSession.answered += 1;
+            if (choice.isCorrect) {
+              state.specialSession.score += 1;
+              state.specialSession.streak += 1;
+              state.specialSession.bestStreak = Math.max(state.specialSession.bestStreak, state.specialSession.streak);
+              audioEngine.success();
+            } else {
+              state.specialSession.streak = 0;
+              audioEngine.error();
+            }
+          } else {
+            state.qcmAnswered += 1;
+            if (choice.isCorrect) {
+              state.qcmScore += 1;
+              state.qcmStreak += 1;
+              state.qcmBestStreak = Math.max(state.qcmBestStreak, state.qcmStreak);
+              audioEngine.success();
+            } else {
+              state.qcmStreak = 0;
+              audioEngine.error();
+            }
+          }
+          // If this answer resolves the final unanswered question, go straight to the recap.
+          const allResolved = sessionCards.every((sessionCard) => isCardResolved(answersMap[sessionCard.id]));
+          if (allResolved) state.showSummary = true;
+
+          state.qcmHintVisible = false;
+          render();
+        });
+
+        container.appendChild(btn);
+      });
+
+      const fb = document.getElementById("qcmFeedback");
+      if (rec.revealed) {
+        fb.classList.remove("hidden");
+        fb.className = "apple-enter mt-5 rounded-2xl border border-[var(--border-hairline)] bg-[#FFFFFF] px-4 py-3.5 text-[14px] text-[#111111]";
+        fb.innerHTML = `<span class="inline-flex items-center gap-1.5 font-semibold"><span class="h-2.5 w-2.5 rounded-full border border-[#111111]/40 bg-[#FFFFFF]"></span>Réponse révélée (hors note).</span> ${variant.text}`;
+      } else if (rec.selectedId !== null) {
+        fb.classList.remove("hidden");
+        if (rec.isCorrect) {
+          fb.className = "apple-enter mt-5 rounded-2xl border border-[#34A86B]/60 bg-[#34A86B]/12 px-4 py-3.5 text-[14px] text-[var(--text-primary)]";
+          fb.innerHTML = `<span class="font-semibold text-[#34A86B]">Bonne réponse.</span> ${variant.text}`;
+        } else {
+          fb.className = "apple-enter mt-5 rounded-2xl border border-[#D65A5A]/60 bg-[#D65A5A]/12 px-4 py-3.5 text-[14px] text-[var(--text-primary)]";
+          fb.innerHTML = `<span class="font-semibold text-[#D65A5A]">Incorrect.</span> Réponse attendue : ${variant.text}`;
+        }
+      } else {
+        fb.classList.add("hidden");
+        fb.innerHTML = "";
+      }
+
+      const canGoPrev = safeIdx > 0;
+      const qcmPrevBtn = document.getElementById("qcmPrevBtn");
+      qcmPrevBtn.disabled = !canGoPrev;
+      qcmPrevBtn.classList.toggle("liquid-glass-accent", canGoPrev);
+      qcmPrevBtn.classList.toggle("liquid-glass", !canGoPrev);
+      qcmPrevBtn.classList.toggle("text-[var(--text-primary)]", !canGoPrev);
+
+      const resolvedInView = sessionCards.filter((c) => isCardResolved(answersMap[c.id])).length;
+      const skipBtn = document.getElementById("qcmSkipBtn");
+      skipBtn.disabled = isResolved || resolvedInView === sessionCards.length;
+
+      document.getElementById("qcmNextBtn").textContent =
+        safeIdx === sessionCards.length - 1 && resolvedInView === sessionCards.length ? "Voir le bilan" : "Suivant →";
+
+      const pct = ((safeIdx + 1) / sessionCards.length) * 100;
+      document.getElementById("qcmProgressLabel").textContent = `Question ${safeIdx + 1} / ${sessionCards.length}`;
+      document.getElementById("qcmProgressBar").style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateCounts();
+      updateFilterStyles();
+
+      const cards = getActiveCards();
+      const isQcm = state.mode === "qcm";
+
+      document.getElementById("segThumb").style.transform = isQcm ? "translateX(100%)" : "translateX(0%)";
+      document.getElementById("modeFlashcardsBtn").className = isQcm
+        ? "relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-secondary)] transition-colors"
+        : "relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-primary)] transition-colors";
+      document.getElementById("modeQcmBtn").className = isQcm
+        ? "relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-primary)] transition-colors"
+        : "relative z-10 flex items-center justify-center rounded-full text-[13px] font-medium text-[var(--text-secondary)] transition-colors";
+
+      document.getElementById("flashcardsView").classList.toggle("hidden", isQcm);
+      document.getElementById("qcmView").classList.toggle("hidden", !isQcm);
+      document.getElementById("flashcardProgressLabel").classList.toggle("hidden", isQcm);
+      document.getElementById("qcmProgressLabel").classList.toggle("hidden", !isQcm);
+      document.getElementById("flashcardProgressBar").classList.toggle("hidden", isQcm);
+      document.getElementById("qcmProgressBar").classList.toggle("hidden", !isQcm);
+      document.getElementById("qcmStatusGroup").classList.toggle("hidden", !isQcm);
+      document.getElementById("qcmStatusGroup").classList.toggle("flex", isQcm);
+
+      if (isQcm) renderQcm(cards);
+      else renderFlashcards(cards);
+    }
+
+    // Mode, Theme & Sound
+    // Live interactive monochrome particle mesh on the start screen
+    (() => {
+      const canvas = document.getElementById("startBgCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let rafId = null;
+      let active = true;
+      const pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
+
+      const dots = [];
+      const DOT_COUNT = 44;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seedDots() {
+        dots.length = 0;
+        for (let i = 0; i < DOT_COUNT; i++) {
+          dots.push({
+            x: Math.random() * (width || 1200),
+            y: Math.random() * (height || 800),
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            r: 1.4 + Math.random() * 1.8,
+          });
+        }
+      }
+
+      function step() {
+        if (!active) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const isDark = document.documentElement.classList.contains("dark");
+        const dotColor = isDark ? "245, 245, 245" : "17, 17, 17";
+
+        if (pointer.targetX > -5000) {
+          pointer.x += (pointer.targetX - pointer.x) * 0.08;
+          pointer.y += (pointer.targetY - pointer.y) * 0.08;
+        }
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          d.x += d.vx;
+          d.y += d.vy;
+
+          if (d.x < 0 || d.x > width) d.vx *= -1;
+          if (d.y < 0 || d.y > height) d.vy *= -1;
+
+          if (pointer.x > -5000) {
+            const dx = d.x - pointer.x;
+            const dy = d.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 150 && dist > 0.1) {
+              const force = (150 - dist) / 150;
+              d.x += (dx / dist) * force * 1.35;
+              d.y += (dy / dist) * force * 1.35;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${dotColor}, ${isDark ? 0.26 : 0.16})`;
+          ctx.fill();
+
+          for (let j = i + 1; j < dots.length; j++) {
+            const o = dots[j];
+            const dist = Math.hypot(d.x - o.x, d.y - o.y);
+            if (dist < 125) {
+              const alpha = (1 - dist / 125) * (isDark ? 0.13 : 0.08);
+              ctx.beginPath();
+              ctx.moveTo(d.x, d.y);
+              ctx.lineTo(o.x, o.y);
+              ctx.strokeStyle = `rgba(${dotColor}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      function onMove(e) {
+        const pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        pointer.targetX = pt.clientX;
+        pointer.targetY = pt.clientY;
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", onMove, { passive: true });
+      window.addEventListener("touchmove", onMove, { passive: true });
+
+      document.getElementById("startAppBtn").addEventListener("click", () => {
+        setTimeout(() => {
+          active = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("touchmove", onMove);
+        }, 700);
+      }, { once: true });
+
+      resize();
+      seedDots();
+      step();
+    })();
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      applyTheme(!state.darkMode);
+      audioEngine.click();
+    });
+
+    // Mode & Sound
+    document.getElementById("modeFlashcardsBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.mode = "flashcards";
+      state.isFlipped = false;
+      render();
+    });
+    document.getElementById("modeQcmBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.mode = "qcm";
+      state.qcmHintVisible = false;
+      render();
+    });
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      document.getElementById("soundOnIcon").classList.toggle("hidden", state.muted);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", !state.muted);
+      if (!state.muted) audioEngine.click();
+    });
+
+    // Filters & Shuffle
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        audioEngine.difficulty();
+        state.filter = btn.dataset.filter;
+        state.index = 0;
+        state.qcmIndex = 0;
+        state.showSummary = false;
+        state.isFlipped = false;
+        state.showHint = false;
+        state.qcmHintVisible = false;
+        render();
+      });
+    });
+    document.getElementById("shuffleBtn").addEventListener("click", shufflePositions);
+
+    // Flashcard controls
+    document.getElementById("flashcard").addEventListener("click", () => {
+      audioEngine.pop();
+      state.isFlipped = !state.isFlipped;
+      render();
+    });
+    document.getElementById("flipBtn").addEventListener("click", () => {
+      audioEngine.pop();
+      state.isFlipped = !state.isFlipped;
+      render();
+    });
+    document.getElementById("toggleHintBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.showHint = !state.showHint;
+      render();
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.index > 0) {
+        audioEngine.back();
+        state.index -= 1;
+        state.isFlipped = false;
+        state.showHint = false;
+        render();
+      }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const cards = getActiveCards();
+      if (state.index < cards.length - 1) {
+        audioEngine.click();
+        state.index += 1;
+        state.isFlipped = false;
+        state.showHint = false;
+        render();
+      }
+    });
+
+    // QCM controls
+    document.getElementById("qcmHintBtn").addEventListener("click", () => {
+      const isSpecial = Boolean(state.specialSession);
+      const cards = isSpecial ? state.specialSession.cards : getActiveCards();
+      const answersMap = isSpecial ? state.specialSession.answers : state.qcmAnswers;
+      const idx = isSpecial ? state.specialSession.index : state.qcmIndex;
+      const card = cards[idx];
+      if (!card) return;
+      const rec = answersMap[card.id];
+      if (isCardResolved(rec)) return;
+
+      if (!state.qcmHintVisible) {
+        audioEngine.click();
+        state.qcmHintVisible = true;
+        render();
+      } else {
+        audioEngine.reveal();
+        if (rec) {
+          rec.revealed = true;
+          rec.selectedId = null;
+          rec.isCorrect = null;
+        }
+        if (isSpecial) state.specialSession.streak = 0;
+        else state.qcmStreak = 0;
+        state.qcmHintVisible = false;
+        render();
+      }
+    });
+    document.getElementById("qcmPrevBtn").addEventListener("click", () => {
+      const isSpecial = Boolean(state.specialSession);
+      const idx = isSpecial ? state.specialSession.index : state.qcmIndex;
+      if (idx > 0) {
+        audioEngine.back();
+        if (isSpecial) state.specialSession.index -= 1;
+        else state.qcmIndex -= 1;
+        state.qcmHintVisible = false;
+        render();
+      }
+    });
+    document.getElementById("qcmSkipBtn").addEventListener("click", () => {
+      const isSpecial = Boolean(state.specialSession);
+      const cards = isSpecial ? state.specialSession.cards : getActiveCards();
+      const answersMap = isSpecial ? state.specialSession.answers : state.qcmAnswers;
+      const idx = isSpecial ? state.specialSession.index : state.qcmIndex;
+      const nextUnanswered = findNextUnansweredIndex(cards, answersMap, idx);
+      if (nextUnanswered === -1) {
+        state.showSummary = true;
+        audioEngine.success();
+      } else {
+        audioEngine.skip();
+        if (isSpecial) state.specialSession.index = nextUnanswered;
+        else state.qcmIndex = nextUnanswered;
+      }
+      state.qcmHintVisible = false;
+      render();
+    });
+    document.getElementById("qcmNextBtn").addEventListener("click", () => {
+      const isSpecial = Boolean(state.specialSession);
+      const cards = isSpecial ? state.specialSession.cards : getActiveCards();
+      const answersMap = isSpecial ? state.specialSession.answers : state.qcmAnswers;
+      const idx = isSpecial ? state.specialSession.index : state.qcmIndex;
+      const resolvedInView = cards.filter((c) => isCardResolved(answersMap[c.id])).length;
+
+      if (resolvedInView === cards.length && idx === cards.length - 1) {
+        state.showSummary = true;
+        audioEngine.success();
+      } else if (idx === cards.length - 1 && resolvedInView < cards.length) {
+        const nextUnanswered = findNextUnansweredIndex(cards, answersMap, idx);
+        if (nextUnanswered !== -1) {
+          audioEngine.skip();
+          if (isSpecial) state.specialSession.index = nextUnanswered;
+          else state.qcmIndex = nextUnanswered;
+        }
+      } else {
+        audioEngine.click();
+        const nextIdx = (idx + 1) % cards.length;
+        if (isSpecial) state.specialSession.index = nextIdx;
+        else state.qcmIndex = nextIdx;
+      }
+      state.qcmHintVisible = false;
+      render();
+    });
+    document.getElementById("qcmResetScoreBtn").addEventListener("click", () => {
+      audioEngine.click();
+      advanceAllQcmVariants();
+      if (state.specialSession) {
+        state.specialSession.score = 0;
+        state.specialSession.answered = 0;
+        state.specialSession.streak = 0;
+        state.specialSession.bestStreak = 0;
+        state.specialSession.answers = {};
+        state.specialSession.index = 0;
+      } else {
+        state.qcmScore = 0;
+        state.qcmAnswered = 0;
+        state.qcmStreak = 0;
+        state.qcmBestStreak = 0;
+        state.qcmAnswers = {};
+        state.qcmIndex = 0;
+      }
+      state.showSummary = false;
+      render();
+    });
+    document.getElementById("toggleScoreBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.showScore = !state.showScore;
+      render();
+    });
+    document.getElementById("summaryToggleScoreBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.showScore = !state.showScore;
+      render();
+    });
+    document.getElementById("replayQcmBtn").addEventListener("click", () => {
+      audioEngine.pop();
+      advanceAllQcmVariants();
+      state.specialSession = null;
+      state.orderIds = fisherYates(state.orderIds);
+      state.isShuffled = true;
+      state.qcmScore = 0;
+      state.qcmAnswered = 0;
+      state.qcmStreak = 0;
+      state.qcmBestStreak = 0;
+      state.qcmAnswers = {};
+      state.qcmIndex = 0;
+      state.showSummary = false;
+      render();
+    });
+    document.getElementById("retryMissedBtn").addEventListener("click", () => {
+      audioEngine.pop();
+      const missedCards = fisherYates(
+        getActiveCards().filter((c) => state.qcmAnswers[c.id] && !state.qcmAnswers[c.id].isCorrect)
+      );
+      if (!missedCards.length) return;
+      missedCards.forEach((card) => {
+        const variants = QCM_VARIANTS[card.id];
+        state.qcmVariantOffsets[card.id] = ((state.qcmVariantOffsets[card.id] || 0) + 1) % variants.length;
+      });
+      state.specialSession = {
+        cards: missedCards,
+        answers: {},
+        score: 0,
+        answered: 0,
+        streak: 0,
+        bestStreak: 0,
+        index: 0,
+      };
+      state.showSummary = false;
+      state.qcmHintVisible = false;
+      render();
+    });
+    document.getElementById("returnNormalQcmBtn").addEventListener("click", () => {
+      audioEngine.click();
+      state.specialSession = null;
+      state.showSummary = false;
+      state.qcmHintVisible = false;
+      render();
+    });
+
+    // Optional intro audio track (Pixabay freesound_community source URL if hosted/accessible),
+    // with automatic fallback to the warm bassy Web Audio startDeep() swell.
+    const INTRO_AUDIO_URL = "";
+    let introAudioEl = null;
+
+    function playIntroAudio() {
+      // Explicitly resume AudioContext inside the user gesture so the bassy swell never gets dropped
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && !state.muted) {
+        const probe = new AudioCtx();
+        probe.resume().then(() => probe.close().catch(() => {})).catch(() => {});
+      }
+      audioEngine.startDeep();
+      if (!INTRO_AUDIO_URL || state.muted) return;
+      try {
+        if (!introAudioEl) {
+          introAudioEl = new Audio(INTRO_AUDIO_URL);
+          introAudioEl.preload = "auto";
+          introAudioEl.volume = 0.45;
+        }
+        introAudioEl.currentTime = 0;
+        introAudioEl.play().catch(() => {});
+      } catch (_) {}
+    }
+
+    // Mode, Theme & Sound
+    document.getElementById("startAppBtn").addEventListener("click", () => {
+      playIntroAudio();
+      const menu = document.getElementById("startMenuScreen");
+      const shell = document.getElementById("mainAppShell");
+      const canvas = document.getElementById("startBgCanvas");
+
+      menu.classList.add("is-leaving");
+      if (canvas) canvas.style.opacity = "0";
+
+      setTimeout(() => {
+        menu.classList.add("hidden");
+        shell.classList.remove("hidden");
+        render();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            shell.classList.add("is-entering");
+          });
+        });
+      }, 420);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (state.mode === "flashcards") {
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          audioEngine.pop();
+          state.isFlipped = !state.isFlipped;
+          render();
+        } else if (e.key === "ArrowRight") {
+          const cards = getActiveCards();
+          if (state.index < cards.length - 1) {
+            audioEngine.click();
+            state.index += 1;
+            state.isFlipped = false;
+            state.showHint = false;
+            render();
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (state.index > 0) {
+            audioEngine.back();
+            state.index -= 1;
+            state.isFlipped = false;
+            state.showHint = false;
+            render();
+          }
+        } else if (e.key.toLowerCase() === "h") {
+          audioEngine.click();
+          state.showHint = !state.showHint;
+          render();
+        }
+      } else if (!state.showSummary && ["1", "2", "3", "4"].includes(e.key)) {
+        const btn = document.querySelector(`#qcmChoices button[data-choice-idx="${Number(e.key) - 1}"]`);
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
+
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
